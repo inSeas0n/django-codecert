@@ -1,6 +1,7 @@
 # DjangoCodeCert — Pure-Init Lean 4.37.0 & CPython 3.14 Verification of django/django@6.1.4
 > Real-code formal verification and 10/10 BugInjection (8 CVEs + 2 mutants) campaign targeting django/django@6.1.4 (commit 839abf0081a919cce3b73c11830df1a3482f2443, BSD-3-Clause), consuming verbatim ConstellationCore v1.6.0 (BugCert, ByteSec, Protocol, WireJson, CertComb, PairwiseWitness, CryptoPrim).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent research; not affiliated with Django Software Foundation, Google/DeepMind/Alphabet, Springer Nature, or Kaggle.
+> DOI (v1.0.0): https://doi.org/10.5281/zenodo.25641137 (Concept zenodo.25641136)
 
 ## Verified Metrics (0 B GPU)
 - Lean 4.37.0 (`lake_dir = "lean"`): 47 positive modules (46 project + 1 vendored `ConstellationCoreSingle.lean` v1.6.0, 112/112 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)

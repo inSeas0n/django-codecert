@@ -4,6 +4,14 @@ type: software
 title: "DjangoCodeCert: Pure-Init Lean 4.37.0 & CPython 3.14 Real-Code Formal Verification Suite for django/django v6.1.4"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25641137"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25641137"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25641136"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
