@@ -1,0 +1,18 @@
+{
+  "bug_id": "H01_orm_range_in_sqli",
+  "short_id": "H01",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-132092",
+  "companion_advisory": null,
+  "upstream_commit": "1eb6104c5805d55fca4cd6cf9c715521934d45fc",
+  "companion_commit": null,
+  "target_files": [
+    "django/db/models/lookups.py"
+  ],
+  "patch": "patches/H01_orm_range_in_sqli.diff",
+  "patch_sha256": "4b0db098cdecd08de3d11533c9594e0186f62e8ad78227027b5f608b9329b720",
+  "witness_token": "WITNESS_H01_ORM_RANGE_IN_SQLI",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H01/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H01.h01_buggy_refutes_range_in_safety",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H01.h01_nonvacuous_clean_ne_buggy"
+}

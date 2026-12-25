@@ -1,0 +1,52 @@
+{
+  "title": "DjangoCodeCert: Pure-Init Lean 4.37.0 & CPython 3.14 Real-Code Formal Verification Suite for django/django v6.1.4",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>django/django</code> pinned read-only at tag <code>6.1.4</code> (commit <code>839abf0081a919cce3b73c11830df1a3482f2443</code>, BSD-3-Clause). Consuming verbatim vendored <code>ConstellationCore v1.6.0</code> across 7/12 pillars (<code>BugCert</code>, <code>ByteSec</code>, <code>Protocol</code>, <code>WireJson</code>, <code>CertComb</code>, <code>PairwiseWitness</code>, <code>CryptoPrim</code>), <code>DjangoCodeCert</code> formalizes eight pure-Python security advisories (<code>CVE-2026-132092</code>, <code>CVE-2026-1312</code>/<code>CVE-2026-1287</code>, <code>CVE-2026-125673</code>, <code>CVE-2026-87975</code>, <code>CVE-2026-115868</code>, <code>CVE-2026-84429</code>, <code>CVE-2026-108147</code>, <code>CVE-2025-13473</code>) and two structural mutants (<code>M01</code>, <code>M02</code>) spanning ORM SQL lookup/alias safety, HTTP cache-key &amp; ModelFormSet authorization, HTML truncation &amp; MIME header bounds, and streaming multipart base64 &amp; mod_wsgi constant-work authentication.</p><p>Across 47 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (46 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 112/112 Lake jobs), the campaign establishes <strong>95</strong> audited project-owned public theorems (<strong>93</strong> zero-axiom <code>[]</code>, <strong>2</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>296</strong> vendored canon theorems (<strong>391</strong> public theorems total), <strong>34</strong> anonymous headline restatements with <strong>41</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>10/10</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>160/160</strong> live CPython 3.14 origin-locked <code>django/django@6.1.4</code> differential parity vectors (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>, <code>CLEAR_PUBLIC_PATCHED_UPSTREAM</code>, <code>auto_embargo_latched = false</code>), and <strong>10/10</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>, including a standalone <code>python -O -B</code> anti-assert child runner). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>0.6775%</strong> (35 / 5,166 project-owned code LOC; 4-strata disjoint sum 35 + 628 + 1,293 + 3,210 = 5,166 LOC, excluding 4,492 LOC vendored canon; 5-strata repo total 9,658 LOC, full-repo ratio 0.3624%, exact 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); all Lean proofs, disproofs, negative controls, CPython 3.14 differential parity checks, isolated CVE-reintroduction runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the Django Software Foundation, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "Django",
+    "ORM SQL injection",
+    "HTTP cache poisoning",
+    "BaseModelFormSet IDOR",
+    "HTML truncation XSS",
+    "MIME header DoS",
+    "multipart base64",
+    "timing attack mitigation",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25638756",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/django/django",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

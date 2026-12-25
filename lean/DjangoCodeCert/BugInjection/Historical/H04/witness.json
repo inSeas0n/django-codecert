@@ -1,0 +1,18 @@
+{
+  "bug_id": "H04_modelformset_editable_pk_idor",
+  "short_id": "H04",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-87975",
+  "companion_advisory": null,
+  "upstream_commit": "83cbd21be57483e6b3eb6e4688a561c841aff75e",
+  "companion_commit": null,
+  "target_files": [
+    "django/forms/models.py"
+  ],
+  "patch": "patches/H04_modelformset_editable_pk_idor.diff",
+  "patch_sha256": "7940d1689ed35428b74790b054c5328eb26ee1757fec74ef1e24327a640a2d39",
+  "witness_token": "WITNESS_H04_MODELFORMSET_EDITABLE_PK_IDOR",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H04/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H04.h04_buggy_refutes_pk_authz",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H04.h04_nonvacuous_clean_ne_buggy"
+}

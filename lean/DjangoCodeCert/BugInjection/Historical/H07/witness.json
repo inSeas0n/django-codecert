@@ -1,0 +1,18 @@
+{
+  "bug_id": "H07_multipart_base64_mem_bound",
+  "short_id": "H07",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-108147",
+  "companion_advisory": null,
+  "upstream_commit": "5d95d9236fa4ededfb1931c60a65432385ece85f",
+  "companion_commit": null,
+  "target_files": [
+    "django/http/multipartparser.py"
+  ],
+  "patch": "patches/H07_multipart_base64_mem_bound.diff",
+  "patch_sha256": "22ace83c1728633c388c261458f7395a5e43fe8e7ab471e33f6a147f7b7b4152",
+  "witness_token": "WITNESS_H07_MULTIPART_BASE64_MEM_BOUND",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H07/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H07.h07_buggy_refutes_mem_bound",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H07.h07_nonvacuous_clean_ne_buggy"
+}

@@ -1,0 +1,18 @@
+{
+  "bug_id": "M01_range_arity_guard_strip",
+  "short_id": "M01",
+  "category": "mutant",
+  "advisory_id": "MUTANT-DJANGO-M01-RANGE-ARITY",
+  "companion_advisory": null,
+  "upstream_commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+  "companion_commit": null,
+  "target_files": [
+    "django/db/models/lookups.py"
+  ],
+  "patch": "patches/M01_range_arity_guard_strip.diff",
+  "patch_sha256": "d4343b229d6c9cbe59f34efa3ebb1ea467ac231b8b77a61a6f74be277eab4b40",
+  "witness_token": "WITNESS_M01_RANGE_ARITY_GUARD_STRIP",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Mutants/M01/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Mutants.M01.m01_buggy_refutes_range_arity",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Mutants.M01.m01_nonvacuous_clean_ne_buggy"
+}

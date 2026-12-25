@@ -1,0 +1,273 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "DjangoCodeCert: Pure-Init Lean 4.37.0 & CPython 3.14 Real-Code Formal Verification Suite for django/django v6.1.4"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `django/django` pinned
+    read-only at tag `6.1.4` (commit `839abf0081a919cce3b73c11830df1a3482f2443`, BSD-3-Clause).
+    Consumes verbatim vendored `ConstellationCore v1.6.0` across 7/12 pillars (`BugCert`,
+    `ByteSec`, `Protocol`, `WireJson`, `CertComb`, `PairwiseWitness`, `CryptoPrim`) to formalize
+    eight live pure-Python security advisories (`H01` CVE-2026-132092, `H02` CVE-2026-1312 /
+    CVE-2026-1287, `H03` CVE-2026-125673, `H04` CVE-2026-87975, `H05` CVE-2026-115868, `H06`
+    CVE-2026-84429, `H07` CVE-2026-108147, `H08` CVE-2025-13473) plus two structural mutants
+    (`M01` Range 2-RHS arity guard strip, `M02` BaseModelFormSet `python -O` assert bypass)
+    across Django's ORM (`django/db/models/lookups.py`, `django/db/models/sql/query.py`), HTTP
+    request/cache/forms (`django/http/request.py`, `django/forms/models.py`), HTML/header utilities
+    (`django/utils/text.py`, `django/utils/http.py`), and upload/auth handlers
+    (`django/http/multipartparser.py`, `django/contrib/auth/handlers/modwsgi.py`). Across 47
+    positive Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`, 46 project-owned + 1
+    verbatim vendored `ConstellationCoreSingle.lean`, 112/112 Lake jobs), proves 95 audited
+    project-owned public theorems (93 zero-axiom `[]`, 2 `[propext]`, 0 `Classical.choice`, 0
+    `Quot.sound`) plus 296 vendored canon theorems (391 public theorems total), restates 34
+    anonymous headline examples with 41 `#guard_msgs` axiom pins (`39 []`, `2 [propext]`) in
+    `lean/Challenge.lean`, refutes 10/10 lowercase failing negative controls
+    (`lean/neg/neg_01..10_*.lean`), verifies 160/160 Lean-emitted balanced golden vectors
+    bit-for-bit against live CPython 3.14 importing origin-locked `third_party/django` (`6.1.4`,
+    `agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`,
+    `zero_day_embargo_triggered = false`), catches 10/10 historical/mutant reversions in isolated
+    `TemporaryDirectory()` runs (`live_repo_unchanged = true`, including a standalone `python -O`
+    anti-assert child runner), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 0.6775%
+    (35 / 5,166 project-owned LOC excluding 4,492 LOC vendored canon; 9,658 full-repo LOC,
+    full-repo ratio 0.3624%, exact 0-LOC delta vs `rc trust-audit boundary`). Independently
+    replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`,
+    `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68P25"
+
+sources:
+  - title: "django/django: The Web framework for perfectionists with deadlines (tag 6.1.4, commit 839abf0081a919cce3b73c11830df1a3482f2443)"
+    authors:
+      - "Django Software Foundation"
+    id: "https://github.com/django/django/tree/6.1.4"
+    type: "software"
+    location: "django/db/models/{lookups,sql/query}.py, django/http/{request,multipartparser}.py, django/forms/models.py, django/utils/{text,http,cache,translation/trans_real}.py, django/contrib/auth/{__init__,handlers/modwsgi}.py, django/middleware/{cache,csrf}.py, django/core/signing.py"
+    relationship: "formalizes"
+    license: "BSD-3-Clause"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream tag 6.1.4 (17 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json). All 8 live CVEs (H01-H08) and 2 mutants (M01-M02) achieve 160/160 live CPython 3.14 parity with CLEAR_PUBLIC_PATCHED_UPSTREAM and auto_embargo_latched = false."
+  - title: "ConstellationCore v1.6.0: Shared Pure-Init Lean 4 Verification Canon (BugCert, ByteSec, Protocol, WireJson, CertComb, PairwiseWitness, CryptoPrim)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/constellation-core"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (246,695 B, 5,525 raw lines / 4,492 stripped code LOC, 296 public canon theorems, commit 6ef47419b983a5acbe5f3e34ded077ec5ae4ff17, SHA-256 aa3d18ed6de75b19050bd8e0b7acca3351fb356badb751b01542c44d2dffefe1, DOI 10.5281/zenodo.25638756), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25638756"
+    relationship: "other"
+    note: >-
+      ConstellationCore v1.6.0 shared Pure-Init Lean 4.37.0 proof canon consumed across 7/12
+      pillars (BugCert, ByteSec, Protocol, WireJson, CertComb, PairwiseWitness, CryptoPrim).
+  - id: "https://doi.org/10.5281/zenodo.25501956"
+    relationship: "other"
+    note: >-
+      Companion Python real-code formal verification campaign (aiohttp-codecert) in the @inSeas0n
+      Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25482278"
+    relationship: "other"
+    note: >-
+      Companion Python real-code formal verification campaign (urllib3-codecert) in the @inSeas0n
+      Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        10/10 lowercase failing negative controls (`lean/neg/neg_*.lean`), executable Lean-to-CPython
+        3.14 golden-vector parity (160 balanced vectors against origin-locked `third_party/django`
+        6.1.4), 10/10 `BugInjection/` machine-checked disproofs, isolated TempDir CVE-reintroduction
+        runner (`harness/`, `patches/`, `scripts/run_py_witness.py`, `scripts/run_m2_py_o_child.py`,
+        `scripts/trust_audit.py`), and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + CPython 3.14 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh) (Antigravity); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls,
+    CPython 3.14 differential parity checks, isolated CVE-reintroduction runs, and 5-kernel replays
+    (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were
+    independently machine-checked. Independent personal research by Jordan D. Endres; not
+    affiliated with, endorsed by, or sponsored by the Django Software Foundation, Google LLC,
+    Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle.
+
+status:
+  scope: >-
+    Covers 47 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 46
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 112/112 Lake jobs,
+    0 `sorry`, 0 Mathlib), 10 lowercase failing negative controls (`lean/neg/neg_01..10_*.lean`),
+    10 surgical historical/mutant unified Python diffs (`patches/{H01..H08,M01,M02}_*.diff`), and
+    an origin-locked CPython 3.14 `django/django@6.1.4` harness (`harness/`).
+    `lean/VerifyAxioms.lean` audits all 95 project-owned public theorems (93 zero-axiom `[]`, 2
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 296 vendored canon = 391 public
+    theorems total). `lean/Challenge.lean` restates 34 anonymous headline examples and axiom-pins
+    41 headline theorems (39 zero-axiom `[]`, 2 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`,
+    0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  lean_pos_files: 47
+  lean_neg_files: 10
+  total_vectors: 160
+  main_results:
+    - declaration: "DjangoCodeCert.Proofs.OrmSqlSafety.h01_clean_range_in_safe"
+      file: "lean/DjangoCodeCert/Proofs/OrmSqlSafety.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.OrmSqlSafety.h01_clean_range_rejects_non2_rhs"
+      file: "lean/DjangoCodeCert/Proofs/OrmSqlSafety.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.OrmSqlSafety.h01_clean_rejects_zip_mismatch"
+      file: "lean/DjangoCodeCert/Proofs/OrmSqlSafety.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.OrmSqlSafety.h02_clean_alias_safe"
+      file: "lean/DjangoCodeCert/Proofs/OrmSqlSafety.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.OrmSqlSafety.h02_clean_rejects_dot_in_filtered_relation"
+      file: "lean/DjangoCodeCert/Proofs/OrmSqlSafety.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.OrmSqlSafety.h02_clean_rejects_ctrl_byte"
+      file: "lean/DjangoCodeCert/Proofs/OrmSqlSafety.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HttpCacheAuthz.h03_clean_cache_uri_safe"
+      file: "lean/DjangoCodeCert/Proofs/HttpCacheAuthz.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HttpCacheAuthz.h03_clean_cache_key_injective"
+      file: "lean/DjangoCodeCert/Proofs/HttpCacheAuthz.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HttpCacheAuthz.h04_clean_formset_pk_authz_safe"
+      file: "lean/DjangoCodeCert/Proofs/HttpCacheAuthz.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HttpCacheAuthz.m02_clean_formset_invariant_under_py_o"
+      file: "lean/DjangoCodeCert/Proofs/HttpCacheAuthz.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HttpCacheAuthz.h04_clean_formset_obs_sys_safe"
+      file: "lean/DjangoCodeCert/Proofs/HttpCacheAuthz.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HtmlHeaderBounds.h05_clean_truncator_safe"
+      file: "lean/DjangoCodeCert/Proofs/HtmlHeaderBounds.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HtmlHeaderBounds.h05_clean_escapes_exact_boundary"
+      file: "lean/DjangoCodeCert/Proofs/HtmlHeaderBounds.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HtmlHeaderBounds.h06_clean_header_param_linear_safe"
+      file: "lean/DjangoCodeCert/Proofs/HtmlHeaderBounds.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.HtmlHeaderBounds.h06_clean_header_length_bounded"
+      file: "lean/DjangoCodeCert/Proofs/HtmlHeaderBounds.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.UploadAuthHardening.h07_clean_multipart_mem_safe"
+      file: "lean/DjangoCodeCert/Proofs/UploadAuthHardening.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.UploadAuthHardening.h07_clean_base64_carry_lt_four"
+      file: "lean/DjangoCodeCert/Proofs/UploadAuthHardening.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.UploadAuthHardening.h07_clean_upload_obs_sys_safe"
+      file: "lean/DjangoCodeCert/Proofs/UploadAuthHardening.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.UploadAuthHardening.h07_clean_upload_processed_reachable_mono"
+      file: "lean/DjangoCodeCert/Proofs/UploadAuthHardening.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.UploadAuthHardening.h08_clean_modwsgi_const_work_safe"
+      file: "lean/DjangoCodeCert/Proofs/UploadAuthHardening.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.UploadAuthHardening.h08_clean_modwsgi_work_indistinguishable"
+      file: "lean/DjangoCodeCert/Proofs/UploadAuthHardening.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.UploadAuthHardening.h08_clean_work_add_no_overflow"
+      file: "lean/DjangoCodeCert/Proofs/UploadAuthHardening.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.Compositional.p5_four_pillar_safe"
+      file: "lean/DjangoCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.Compositional.p5_dual_tcb_anti_goodhart"
+      file: "lean/DjangoCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.Compositional.p5_dual_tcb_v160_dominance"
+      file: "lean/DjangoCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.Compositional.p5_dual_tcb_gaming_witness"
+      file: "lean/DjangoCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.Compositional.p5_django_master_crown"
+      file: "lean/DjangoCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.Compositional.p5_certcomb_four_pillar_zip_sound"
+      file: "lean/DjangoCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Proofs.Compositional.p5_pairwise_witness_disjoint_w1_w8"
+      file: "lean/DjangoCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.Spec.VectorSchema.dj_self_parity_all_match_160"
+      file: "lean/DjangoCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.dj_all_ten_bugs_disproved"
+      file: "lean/DjangoCodeCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H01.h01_buggy_refutes_range_in_safety"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H01/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H02.h02_buggy_refutes_alias_safety"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H02/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H03.h03_buggy_refutes_cache_separation"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H03/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H04.h04_obs_sys_buggy_refutes_safe"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H04/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H05.h05_buggy_refutes_exact_boundary_escape"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H05/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H06.h06_buggy_refutes_linear_scan"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H06/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H07.h07_obs_sys_buggy_refutes_safe"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H07/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Historical.H08.h08_buggy_refutes_const_work"
+      file: "lean/DjangoCodeCert/BugInjection/Historical/H08/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Mutants.M01.m01_buggy_refutes_range_arity"
+      file: "lean/DjangoCodeCert/BugInjection/Mutants/M01/Disproof.lean"
+      sorry_count: 0
+    - declaration: "DjangoCodeCert.BugInjection.Mutants.M02.m02_obs_sys_buggy_refutes_safe"
+      file: "lean/DjangoCodeCert/BugInjection/Mutants/M02/Disproof.lean"
+      sorry_count: 0

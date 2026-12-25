@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use DjangoCodeCert or its BugInjection disproof and CPython 3.14 parity suite, please cite it as below."
+type: software
+title: "DjangoCodeCert: Pure-Init Lean 4.37.0 & CPython 3.14 Real-Code Formal Verification Suite for django/django v6.1.4"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "Django"
+  - "ORM SQL injection"
+  - "HTTP cache poisoning"
+  - "BaseModelFormSet IDOR"
+  - "HTML truncation XSS"
+  - "MIME header DoS"
+  - "multipart base64"
+  - "timing attack mitigation"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting django/django v6.1.4 (commit
+  839abf0081a919cce3b73c11830df1a3482f2443, BSD-3-Clause) across eight pure-Python security
+  advisories (CVE-2026-132092, CVE-2026-1312/1287, CVE-2026-125673, CVE-2026-87975,
+  CVE-2026-115868, CVE-2026-84429, CVE-2026-108147, CVE-2025-13473) and two structural mutants
+  (M01 Range 2-RHS arity guard strip, M02 BaseModelFormSet python -O assert bypass). Consumes
+  verbatim vendored ConstellationCore v1.6.0 across 7/12 pillars (BugCert, ByteSec, Protocol,
+  WireJson, CertComb, PairwiseWitness, CryptoPrim), proving 95 audited project-owned public
+  theorems (93 zero-axiom [], 2 [propext], 0 Classical.choice, 0 Quot.sound) plus 296 vendored
+  canon theorems (391 public theorems total), 34 anonymous Challenge.lean mirrors with 41
+  #guard_msgs axiom pins replayed across 5/5 independent Lean 4 kernels, 10/10 lowercase failing
+  negative controls, 160/160 live CPython 3.14 origin-locked django/django@6.1.4 differential
+  parity vectors (r = 1.0, max_abs_drift = 0.0, CLEAR_PUBLIC_PATCHED_UPSTREAM,
+  auto_embargo_latched = false), 10/10 isolated TempDir CVE-reintroduction kills
+  (live_repo_unchanged = true, standalone python -O -B child runner), and an Anti-Goodhart
+  Dual-TCB Tier-1 specification boundary of 0.6775% (35 / 5,166 project-owned LOC; 0.3624%
+  across 9,658 full-repo LOC including 4,492 LOC vendored canon; 0-LOC delta vs rc trust-audit
+  boundary). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4
+  Neon (XHigh) (Antigravity); not affiliated with, endorsed by, or sponsored by the Django
+  Software Foundation, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature
+  Portfolio, or Kaggle.

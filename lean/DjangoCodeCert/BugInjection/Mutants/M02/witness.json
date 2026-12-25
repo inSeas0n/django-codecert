@@ -1,0 +1,18 @@
+{
+  "bug_id": "M02_formset_py_o_assert_bypass",
+  "short_id": "M02",
+  "category": "mutant",
+  "advisory_id": "MUTANT-DJANGO-M02-FORMSET-PY-O",
+  "companion_advisory": null,
+  "upstream_commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+  "companion_commit": null,
+  "target_files": [
+    "django/forms/models.py"
+  ],
+  "patch": "patches/M02_formset_py_o_assert_bypass.diff",
+  "patch_sha256": "ea337725c660f0c737951b5ee8f526ecf067ad61e6b6ae2b337ce13876f7ae88",
+  "witness_token": "WITNESS_M02_FORMSET_PY_O_ASSERT_BYPASS",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Mutants/M02/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Mutants.M02.m02_buggy_refutes_py_o_authz",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Mutants.M02.m02_nonvacuous_clean_ne_buggy"
+}

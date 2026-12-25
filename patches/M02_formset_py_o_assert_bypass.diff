@@ -1,0 +1,13 @@
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -959,8 +959,9 @@ class BaseModelFormSet(BaseFormSet, RenderableFormMixin):
+             #    invalid POST data such as an object outside the formset's
+             #    queryset, or a formset with edit_only=True.
+             # 2. The object was already deleted from the database.
+-            if not obj._is_pk_set() or obj._state.adding:
++            if not obj._is_pk_set():
+                 continue
++            assert not obj._state.adding, "Unexpected adding instance in save_existing_objects"
+             if form in forms_to_delete:
+                 self.deleted_objects.append(obj)
+                 self.delete_existing(obj, commit=commit)

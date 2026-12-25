@@ -1,0 +1,25 @@
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -58,9 +58,9 @@ __all__ = ["Query", "RawQuery"]
+ #   r"['`\"\]\[;\s\x00-\x1F\x7F-\x9F]|%|#|--|/\*|\*/"
+ # )
+ # Quotation marks ('"`[]), whitespace characters, control characters,
+ # semicolons, hashes, or inline SQL comments are forbidden in column aliases.
+ FORBIDDEN_ALIAS_PATTERN = _lazy_re_compile(
+-    r"['`\"\]\[;\s\x00-\x1F\x7F-\x9F]|#|--|/\*|\*/"
++    r"['`\"\]\[;\s]|#|--|/\*|\*/"
+ )
+ 
+ # Inspired from
+@@ -1732,11 +1732,6 @@ class Query(BaseExpression):
+         return target_clause, needed_inner
+ 
+     def add_filtered_relation(self, filtered_relation, alias):
+-        if "." in alias:
+-            raise ValueError(
+-                "FilteredRelation doesn't support aliases with periods "
+-                "(got %r)." % alias
+-            )
+         self.check_alias(alias)
+         filtered_relation.alias = alias
+         relation_lookup_parts, relation_field_parts, _ = self.solve_lookup_type(

@@ -1,0 +1,18 @@
+{
+  "bug_id": "H08_modwsgi_timing_enumeration",
+  "short_id": "H08",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2025-13473",
+  "companion_advisory": null,
+  "upstream_commit": "3eb814e02a4c336866d4189fa0c24fd1875863ed",
+  "companion_commit": null,
+  "target_files": [
+    "django/contrib/auth/handlers/modwsgi.py"
+  ],
+  "patch": "patches/H08_modwsgi_timing_enumeration.diff",
+  "patch_sha256": "08519354a8b3650cabbd08c05cebf05f865a1f627f0f574174cfcd0c42c9c64d",
+  "witness_token": "WITNESS_H08_MODWSGI_TIMING_ENUMERATION",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H08/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H08.h08_buggy_refutes_const_work",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H08.h08_nonvacuous_clean_ne_buggy"
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "django-codecert",
+  "total_cases": 10,
+  "passed_cases": 10,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H01_orm_range_in_sqli",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H01_ORM_RANGE_IN_SQLI"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H01_ORM_RANGE_IN_SQLI']",
+      "stdout_tail": "_zip_strict', 'clause2_range_accepted_3_rhs_elements']\nE   assert not ['clause1_batch_process_rhs_missing_zip_strict', 'clause2_range_accepted_3_rhs_elements']\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h01_orm_range_in_sqli - AssertionError...\n======================= 1 failed, 9 deselected in 1.90s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H02_filtered_relation_alias_sqli",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H02_FILTERED_RELATION_ALIAS_SQLI"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H02_FILTERED_RELATION_ALIAS_SQLI']",
+      "stdout_tail": " 'clause2_control_char_column_alias_accepted']\nE   assert not ['clause1_dotted_filtered_relation_alias_accepted', 'clause2_control_char_column_alias_accepted']\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h02_filtered_relation_alias_sqli - Ass...\n======================= 1 failed, 9 deselected in 1.88s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H03_dot_segment_cache_poisoning",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H03_DOT_SEGMENT_CACHE_POISONING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H03_DOT_SEGMENT_CACHE_POISONING']",
+      "stdout_tail": "dc5011993dc880f82233' == 'views.decorators.cache.cache_header..4e800d900cc5dc5011993dc880f82233')\nE   assert ('http://example.com/b' != 'http://example.com/b')\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h03_dot_segment_cache_poisoning - Asse...\n======================= 1 failed, 9 deselected in 1.45s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H04_modelformset_editable_pk_idor",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H04_MODELFORMSET_EDITABLE_PK_IDOR"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H04_MODELFORMSET_EDITABLE_PK_IDOR']",
+      "stdout_tail": "04_MODELFORMSET_EDITABLE_PK_IDOR: forged editable PK=999 outside queryset [10..20] was deleted via BaseModelFormSet.save_existing_objects()\nE   assert not True\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h04_modelformset_editable_pk_idor - As...\n======================= 1 failed, 9 deselected in 1.52s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H05_truncator_html_boundary_xss",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H05_TRUNCATOR_HTML_BOUNDARY_XSS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H05_TRUNCATOR_HTML_BOUNDARY_XSS']",
+      "stdout_tail": "xact-fit HTML text returned unescaped: '\"a\"b\"c\"d\"e\"f'\nE   assert ('\"' not in '\"a\"b\"c\"d\"e\"f'\nE     \nE     '\"' is contained here:\nE       \"a\"b\"c\"d\"e\"f\nE     ? +)\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h05_truncator_html_boundary_xss - Asse...\n======================= 1 failed, 9 deselected in 1.53s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H06_header_param_quadratic_dos",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H06_HEADER_PARAM_QUADRATIC_DOS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H06_HEADER_PARAM_QUADRATIC_DOS']",
+      "stdout_tail": "R_PARAM_QUADRATIC_DOS: parse_header_parameters executed 436 lines in django/utils/http.py on 200 quoted separators (expected linear <= 64)\nE   assert 436 <= 64\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h06_header_param_quadratic_dos - Asser...\n======================= 1 failed, 9 deselected in 1.43s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H07_multipart_base64_mem_bound",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H07_MULTIPART_BASE64_MEM_BOUND"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H07_MULTIPART_BASE64_MEM_BOUND']",
+      "stdout_tail": "6141 <= 2048)\nE    +  where 6141 = <harness.test_witnesses.test_h07_multipart_base64_mem_bound.<locals>.SpyHandler object at 0x0000025A156DE660>.max_chunk_seen\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h07_multipart_base64_mem_bound - Asser...\n======================= 1 failed, 9 deselected in 1.42s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H08_modwsgi_timing_enumeration",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H08_MODWSGI_TIMING_ENUMERATION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H08_MODWSGI_TIMING_ENUMERATION']",
+      "stdout_tail": " AssertionError: WITNESS_H08_MODWSGI_TIMING_ENUMERATION: unknown user returned None with dummy_hasher_calls=0 (expected 1)\nE   assert (None is None and 0 == 1)\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_h08_modwsgi_timing_enumeration - Asser...\n======================= 1 failed, 9 deselected in 1.38s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M01_range_arity_guard_strip",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M01_RANGE_ARITY_GUARD_STRIP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M01_RANGE_ARITY_GUARD_STRIP']",
+      "stdout_tail": "onError(\nE   AssertionError: WITNESS_M01_RANGE_ARITY_GUARD_STRIP: Range accepted 3-element RHS -> '\"djcert_score_item\".\"score\" BETWEEN %s AND %s', (10, 20, 30)\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_m01_range_arity_guard_strip - Assertio...\n======================= 1 failed, 9 deselected in 1.39s =======================",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M02_formset_py_o_assert_bypass",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M02_FORMSET_PY_O_ASSERT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M02_FORMSET_PY_O_ASSERT_BYPASS']",
+      "stdout_tail": "0hjfw\\\\case_9\\\\django-codecert\\\\scripts\\\\run_m2_py_o_child.py', '--mode', 'witness'], returncode=10, stdout='BYPASS_FORMSET_PY_O_IDOR\\n', stderr='').returncode\n=========================== short test summary info ===========================\nFAILED harness/test_witnesses.py::test_m02_formset_py_o_assert_bypass - Asser...\n======================= 1 failed, 9 deselected in 2.60s =======================",
+      "stderr_tail": ""
+    }
+  ],
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

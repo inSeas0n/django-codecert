@@ -1,0 +1,15 @@
+/third_party/
+/lean/.lake/
+/__pycache__/
+**/__pycache__/
+/.pytest_cache/
+/.ruff_cache/
+/.venv/
+/uv.lock
+*.pyc
+*.pyo
+*.olean
+*.ilean
+*.trace
+*.log
+*.tmp

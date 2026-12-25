@@ -1,0 +1,66 @@
+{
+  "schema_version": "django-codecert-parity-receipt-v1",
+  "ok": true,
+  "verdict": "PASS_EXACT_PARITY",
+  "live_python_version": "3.14.10",
+  "live_django_version": "6.1.4",
+  "origin_lock_verified": true,
+  "golden_vectors_sha256": "ffc67e96fd60213b89abd19ddabe00e0bf7f87b7e6707a5c40b602f7d28f2de3",
+  "total_vectors": 160,
+  "matched_vectors": 160,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "zero_day_embargo_triggered": false,
+  "per_case": {
+    "H01": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H02": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H03": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H04": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H05": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H06": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H07": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H08": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    }
+  },
+  "mismatches": []
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "upstream-pin-v1",
+  "upstream_repo": "https://github.com/django/django",
+  "tag": "6.1.4",
+  "commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+  "lts_baseline": "5.2.20",
+  "lts_commit": "54df3f09f88092c5de84791051dbb421fce5443c",
+  "license": "BSD-3-Clause",
+  "local_path": "third_party/django",
+  "file_count": 17,
+  "files": {
+    "LICENSE": {
+      "sha256_lf": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+      "bytes_lf": 1552
+    },
+    "django/__init__.py": {
+      "sha256_lf": "40b2859646a77860aef2b5f9b99362031c02754f34e0c711a0f035048194f8be",
+      "bytes_lf": 799
+    },
+    "django/contrib/auth/__init__.py": {
+      "sha256_lf": "a4eda00e2c4e29178afac5c1a05b52f07b65c0c2a4582c3684eb332521b3209a",
+      "bytes_lf": 14695
+    },
+    "django/contrib/auth/handlers/modwsgi.py": {
+      "sha256_lf": "a8d10ec7051d704a024358ede833b2df1e778b8c4fe628010b810f8c7b79cb05",
+      "bytes_lf": 1634
+    },
+    "django/core/signing.py": {
+      "sha256_lf": "aae508a3afc7940962839eec745b8acee4b6f07449f896d6b0131c06e260d407",
+      "bytes_lf": 10341
+    },
+    "django/db/models/lookups.py": {
+      "sha256_lf": "febfd4ebad563ea787d61023e8458b1018792d2e1b881245ba7160911cf481ac",
+      "bytes_lf": 28879
+    },
+    "django/db/models/sql/query.py": {
+      "sha256_lf": "3d959e495af1b0f58fd4682e044d693af13b7952812685da797f8223c9a4615e",
+      "bytes_lf": 123915
+    },
+    "django/forms/models.py": {
+      "sha256_lf": "fb1c3b6e86d3d136b5cb4cf618ab8eb884d0802d14da97e6e71fdbd5cfd06875",
+      "bytes_lf": 62316
+    },
+    "django/http/multipartparser.py": {
+      "sha256_lf": "844f37a4a89697f37632b3f6104826ee87cddaf2abf50c3abf2497a00a0e05ba",
+      "bytes_lf": 28325
+    },
+    "django/http/request.py": {
+      "sha256_lf": "3b48ddbeef6f438ae1386afed19c7d0890bd79adfc4abafc50c9ad2ad78bfdaf",
+      "bytes_lf": 30450
+    },
+    "django/middleware/cache.py": {
+      "sha256_lf": "0328008dc3ec57ded8da31c6cce7147f7dcf1eeeb27389a869d26a11efad91ee",
+      "bytes_lf": 9462
+    },
+    "django/middleware/csrf.py": {
+      "sha256_lf": "ae1d82bd6dabbd7f3f67d8294b9f2f2d57a76693fe71edb90f41fd57b6887ebf",
+      "bytes_lf": 19521
+    },
+    "django/utils/cache.py": {
+      "sha256_lf": "4b4e3e5a374265e4d17e0fa906d6c1544e01f85f4d6c3e97f2814b4b71810cfd",
+      "bytes_lf": 16937
+    },
+    "django/utils/http.py": {
+      "sha256_lf": "0390e0aec41fa0c3e5167cab11d8966a704b65e5d9bc71d23abb7e31450db08a",
+      "bytes_lf": 14678
+    },
+    "django/utils/text.py": {
+      "sha256_lf": "2114907658c891b99c965bc6d3db1e7e230a3a730c220e83804ced97a110ffbd",
+      "bytes_lf": 15707
+    },
+    "django/utils/translation/trans_real.py": {
+      "sha256_lf": "42c0db3979ce4d7e318750810b222f2c058ab31c6851d722fe774a5fc24a89d6",
+      "bytes_lf": 22470
+    },
+    "pyproject.toml": {
+      "sha256_lf": "d6d94e34e3622a444b0869b287757216b06deee9bb5286ee9d200a9b760ac0af",
+      "bytes_lf": 2217
+    }
+  }
+}

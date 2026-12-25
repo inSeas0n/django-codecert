@@ -1,0 +1,13 @@
+--- a/django/contrib/auth/handlers/modwsgi.py
++++ b/django/contrib/auth/handlers/modwsgi.py
+@@ -36,7 +36,9 @@ def check_password(environ, username, password):
+     db.reset_queries()
+     try:
+         user = _get_user(username)
+-        return auth.check_password_with_timing_attack_mitigation(user, password)
++        if user is None:
++            return None
++        return user.check_password(password)
+     finally:
+         db.close_old_connections()
+ 

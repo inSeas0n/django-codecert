@@ -1,0 +1,17 @@
+# DjangoCodeCert — Pure-Init Lean 4.37.0 & CPython 3.14 Verification of django/django@6.1.4
+> Real-code formal verification and 10/10 BugInjection (8 CVEs + 2 mutants) campaign targeting django/django@6.1.4 (commit 839abf0081a919cce3b73c11830df1a3482f2443, BSD-3-Clause), consuming verbatim ConstellationCore v1.6.0 (BugCert, ByteSec, Protocol, WireJson, CertComb, PairwiseWitness, CryptoPrim).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent research; not affiliated with Django Software Foundation, Google/DeepMind/Alphabet, Springer Nature, or Kaggle.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 47 positive modules (46 project + 1 vendored `ConstellationCoreSingle.lean` v1.6.0, 112/112 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 95 project public theorems (93 `[]`, 2 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 296 canon = 391 public total
+- Palomar `lean/Challenge.lean`: 34 `example`s, 41 `#guard_msgs` pins (39 `[]`, 2 `[propext]`); 5/5 kernels `KERNEL_PARANOID`
+- Live CPython 3.14 + `django/django@6.1.4` parity: 160/160 vectors (80 accept / 80 reject, 20/CVE, `r = 1.0`, `max_abs_drift = 0.0`, `origin_lock_verified = true`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`, `auto_embargo_latched = false`)
+- `BugInjection/` & TempDir CVE-reintro: 10/10 disproved (`0 sorry`) & 10/10 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`, standalone `python -O -B` anti-assert child runner)
+- Anti-Goodhart Dual TCB (59 files, 0-LOC delta vs `rc`): Tier-1 35 LOC (`0.6775% <= 5.00%` of 5,166 project LOC) + Tier-2 628 + Proofs 1,293 + Host 3,210 = 5,166; + 4,492 vendor excluded = 9,658 full (`0.3624%`)
+- Controls & exports: 10/10 lowercase `lean/neg/neg_*.lean` fail (`rc = 1`); 12/12 AST `trust_audit` self-tests; 17 pinned upstream files; 10 HF rows + 4 disjoint Harbor 1.3 seeds (`S1`-`S4`, 0 overlap)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/DjangoCodeCert/Spec/SecuritySpec.lean`: Palomar pins (34 examples, 41 pins) & 35-LOC Tier-1 spec (`H01`-`H08`, `M01`-`M02`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / CPython 3.14 origin-lock audit
+- `scripts/verify_all.py`, `comparator.json`, `comparator/django.json`, `formalization.yaml`, `SECURITY.md`: Deterministic verifier, Palomar v0.4 metadata & disclosure policy

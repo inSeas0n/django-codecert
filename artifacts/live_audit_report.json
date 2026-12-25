@@ -1,0 +1,86 @@
+{
+  "schema_version": "django-codecert-live-audit-v1",
+  "ok": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "upstream_repo": "https://github.com/django/django",
+  "upstream_tag": "6.1.4",
+  "upstream_commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+  "ghsa_patched_verified": true,
+  "auto_embargo_latched": false,
+  "unpatched_defects_found": 0,
+  "fixes_verified_present": 10,
+  "checks_passed": 10,
+  "checks_total": 10,
+  "checks": [
+    {
+      "case_id": "H01",
+      "advisory": "CVE-2026-132092",
+      "file": "django/db/models/lookups.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "H02",
+      "advisory": "CVE-2026-1312+CVE-2026-1287",
+      "file": "django/db/models/sql/query.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "H03",
+      "advisory": "CVE-2026-125673",
+      "file": "django/http/request.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "H04",
+      "advisory": "CVE-2026-87975",
+      "file": "django/forms/models.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "H05",
+      "advisory": "CVE-2026-115868",
+      "file": "django/utils/text.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "H06",
+      "advisory": "CVE-2026-84429",
+      "file": "django/utils/http.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "H07",
+      "advisory": "CVE-2026-108147",
+      "file": "django/http/multipartparser.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "H08",
+      "advisory": "CVE-2025-13473",
+      "file": "django/contrib/auth/handlers/modwsgi.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "M01",
+      "advisory": "MUTANT-DJANGO-M01-RANGE-ARITY",
+      "file": "django/db/models/lookups.py",
+      "present": true,
+      "missing": []
+    },
+    {
+      "case_id": "M02",
+      "advisory": "MUTANT-DJANGO-M02-FORMSET-PY-O",
+      "file": "django/forms/models.py",
+      "present": true,
+      "missing": []
+    }
+  ]
+}

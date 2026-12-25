@@ -1,0 +1,18 @@
+{
+  "bug_id": "H02_filtered_relation_alias_sqli",
+  "short_id": "H02",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-1312",
+  "companion_advisory": "CVE-2026-1287",
+  "upstream_commit": "005d60d97c4dfb117503bdb6f2facfcaf9315d84",
+  "companion_commit": "e891a84c7ef9962bfcc3b4685690219542f86a22",
+  "target_files": [
+    "django/db/models/sql/query.py"
+  ],
+  "patch": "patches/H02_filtered_relation_alias_sqli.diff",
+  "patch_sha256": "e3050f2f83bd8b06b27e42cd08bc0205adb3178566051963742ded3f804f02ab",
+  "witness_token": "WITNESS_H02_FILTERED_RELATION_ALIAS_SQLI",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H02/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H02.h02_buggy_refutes_alias_safety",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H02.h02_nonvacuous_clean_ne_buggy"
+}

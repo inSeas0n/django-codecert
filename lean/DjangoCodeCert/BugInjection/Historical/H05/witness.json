@@ -1,0 +1,18 @@
+{
+  "bug_id": "H05_truncator_html_boundary_xss",
+  "short_id": "H05",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-115868",
+  "companion_advisory": null,
+  "upstream_commit": "454f44fc8f52d0b925a7661b9809061f257eeac9",
+  "companion_commit": null,
+  "target_files": [
+    "django/utils/text.py"
+  ],
+  "patch": "patches/H05_truncator_html_boundary_xss.diff",
+  "patch_sha256": "ca1bd3d4215a9a4a73b6be59bf5eae555b866bbe22b53e3decb8b6fcf36a517d",
+  "witness_token": "WITNESS_H05_TRUNCATOR_HTML_BOUNDARY_XSS",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H05/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H05.h05_buggy_refutes_exact_boundary_escape",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H05.h05_nonvacuous_clean_ne_buggy"
+}

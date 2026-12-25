@@ -1,0 +1,53 @@
+[project]
+name = "django-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 real-code formal verification of django/django 6.1.4 ORM, HTTP cache, ModelFormSet, HTML truncator, header parser, multipart upload, and mod_wsgi auth security invariants"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.14,<3.15"
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+keywords = ["formal-verification", "lean4", "django", "python", "security", "orm", "http", "web"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.15.0",
+  "ty>=0.0.1a7",
+  "asgiref>=3.9.1",
+  "sqlparse>=0.5.0",
+  "tzdata>=2025.1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.15.0",
+  "ty>=0.0.1a7",
+  "asgiref>=3.9.1",
+  "sqlparse>=0.5.0",
+  "tzdata>=2025.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+exclude = ["third_party", "lean/.lake", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ty.environment]
+python-version = "3.14"
+extra-paths = ["third_party/django"]
+
+[tool.ty.src]
+exclude = ["third_party", "lean/.lake", ".venv"]

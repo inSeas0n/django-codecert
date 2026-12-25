@@ -1,0 +1,18 @@
+{
+  "bug_id": "H06_header_param_quadratic_dos",
+  "short_id": "H06",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-84429",
+  "companion_advisory": null,
+  "upstream_commit": "7ff7fcc0508864a4bc39693128ace38b1e95a890",
+  "companion_commit": null,
+  "target_files": [
+    "django/utils/http.py"
+  ],
+  "patch": "patches/H06_header_param_quadratic_dos.diff",
+  "patch_sha256": "466a84b1b77f30a792945fe383825d8e8fc99bb81a39da0b3c9ce6edcb6fbb6a",
+  "witness_token": "WITNESS_H06_HEADER_PARAM_QUADRATIC_DOS",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H06/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H06.h06_buggy_refutes_linear_scan",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H06.h06_nonvacuous_clean_ne_buggy"
+}

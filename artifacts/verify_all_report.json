@@ -1,0 +1,127 @@
+{
+  "schema_version": "django-codecert-verify-all-v1",
+  "project": "DjangoCodeCert",
+  "version": "1.0.0",
+  "target": "django/django 6.1.4",
+  "ok": true,
+  "verdict": "PASS_ALL_VERIFIED",
+  "pins": {
+    "upstream_tag": "6.1.4",
+    "upstream_commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+    "upstream_pinned_files_count": 17,
+    "upstream_pin_ok": true,
+    "constellation_core_version": "1.6.0",
+    "constellation_core_sha256": "aa3d18ed6de75b19050bd8e0b7acca3351fb356badb751b01542c44d2dffefe1",
+    "constellation_core_pillars_consumed": 7,
+    "constellation_core_pin_ok": true
+  },
+  "lean": {
+    "lake_build_ok": true,
+    "verify_axioms_ok": true,
+    "audited_public_theorems": 95,
+    "zero_axiom_theorems": 93,
+    "propext_only_theorems": 2,
+    "forbidden_axiom_count": 0,
+    "per_module_axioms": {
+      "DjangoCodeCert.Proofs.OrmSqlSafety": {
+        "zero_axiom": 9,
+        "propext": 0,
+        "total": 9
+      },
+      "DjangoCodeCert.Proofs.HttpCacheAuthz": {
+        "zero_axiom": 9,
+        "propext": 0,
+        "total": 9
+      },
+      "DjangoCodeCert.Proofs.HtmlHeaderBounds": {
+        "zero_axiom": 6,
+        "propext": 0,
+        "total": 6
+      },
+      "DjangoCodeCert.Proofs.UploadAuthHardening": {
+        "zero_axiom": 10,
+        "propext": 1,
+        "total": 11
+      },
+      "DjangoCodeCert.Proofs.Compositional": {
+        "zero_axiom": 7,
+        "propext": 0,
+        "total": 7
+      },
+      "DjangoCodeCert.Spec.VectorSchema": {
+        "zero_axiom": 3,
+        "propext": 0,
+        "total": 3
+      },
+      "DjangoCodeCert.BugInjection.Historical": {
+        "zero_axiom": 38,
+        "propext": 1,
+        "total": 39
+      },
+      "DjangoCodeCert.BugInjection.Mutants": {
+        "zero_axiom": 9,
+        "propext": 0,
+        "total": 9
+      },
+      "DjangoCodeCert.BugInjection.All": {
+        "zero_axiom": 2,
+        "propext": 0,
+        "total": 2
+      }
+    },
+    "challenge_ok": true,
+    "challenge_examples": 34,
+    "challenge_pins": 41,
+    "challenge_pins_zero_axiom": 39,
+    "challenge_pins_propext": 2,
+    "comparator_ok": true,
+    "palomar_kernels_passed": 5,
+    "golden_vectors_replay_ok": true,
+    "golden_vectors_sha256": "ffc67e96fd60213b89abd19ddabe00e0bf7f87b7e6707a5c40b602f7d28f2de3",
+    "golden_vectors_total": 160,
+    "neg_controls_ok": true,
+    "neg_controls_total": 10,
+    "neg_controls_rejected": 10
+  },
+  "parity_and_exports": {
+    "parity_ok": true,
+    "total_vectors": 160,
+    "matched_vectors": 160,
+    "pearson_r": 1.0,
+    "max_abs_drift": 0.0,
+    "zero_day_embargo_triggered": false,
+    "cve_reintro_ok": true,
+    "cve_reintro_passed_cases": 10,
+    "cve_reintro_live_repo_unchanged": true,
+    "live_audit_ok": true,
+    "exports_ok": true,
+    "hf_export_rows": 10,
+    "harbor_seeds": 4,
+    "hf_harbor_overlap": 0
+  },
+  "dual_tcb": {
+    "ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_loc": 35,
+    "tier2_loc": 628,
+    "proofs_loc": 1293,
+    "safe_host_loc": 3210,
+    "project_owned_total_loc": 5166,
+    "tier1_pct_project_owned": 0.6775,
+    "vendored_canon_loc": 4492,
+    "five_strata_total_loc": 9658,
+    "tier1_pct_five_strata": 0.3624,
+    "self_test_ok": true,
+    "self_test_passed": 12,
+    "self_test_total": 12
+  },
+  "text_hygiene": {
+    "ok": true,
+    "bom_count": 0,
+    "crlf_count": 0,
+    "host_path_leak_count": 0,
+    "forbidden_label_count": 0
+  },
+  "sha256sums_verified_when_present": true,
+  "failures": []
+}

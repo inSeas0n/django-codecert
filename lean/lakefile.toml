@@ -1,0 +1,31 @@
+name = "DjangoCodeCert"
+version = "1.0.0"
+defaultTargets = ["DjangoCodeCert", "Challenge", "VerifyAxioms", "emit_golden_vectors"]
+
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "Vendor"
+roots = ["Vendor.ConstellationCoreSingle"]
+
+[[lean_lib]]
+name = "DjangoCodeCert"
+roots = ["DjangoCodeCert"]
+globs = [
+  "DjangoCodeCert",
+  "DjangoCodeCert.Spec.+",
+  "DjangoCodeCert.Proofs.+",
+  "DjangoCodeCert.BugInjection.+",
+]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "VerifyAxioms"
+roots = ["VerifyAxioms"]
+
+[[lean_exe]]
+name = "emit_golden_vectors"
+root = "EmitGoldenVectors"

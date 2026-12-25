@@ -1,0 +1,18 @@
+{
+  "bug_id": "H03_dot_segment_cache_poisoning",
+  "short_id": "H03",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-125673",
+  "companion_advisory": null,
+  "upstream_commit": "2fa6e4160c69bd71d14a1dc31a706f2c918be7fa",
+  "companion_commit": null,
+  "target_files": [
+    "django/http/request.py"
+  ],
+  "patch": "patches/H03_dot_segment_cache_poisoning.diff",
+  "patch_sha256": "4d571f6696d78e185d8dd252c8d127d83a0b6b4bc8a4c1938ca90092d32ff5a3",
+  "witness_token": "WITNESS_H03_DOT_SEGMENT_CACHE_POISONING",
+  "lean_file": "lean/DjangoCodeCert/BugInjection/Historical/H03/Disproof.lean",
+  "lean_disproof_theorem": "DjangoCodeCert.BugInjection.Historical.H03.h03_buggy_refutes_cache_separation",
+  "lean_nonvacuity_theorem": "DjangoCodeCert.BugInjection.Historical.H03.h03_nonvacuous_clean_ne_buggy"
+}
